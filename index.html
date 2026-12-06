@@ -8,69 +8,117 @@
   <style>
     :root {
       color-scheme: light dark;
-      --text: #222;
-      --muted: #666;
-      --line: #ddd;
-      --link: #1a4f9c;
-      --bg: #fff;
+      --desk: #ece7dc;
+      --dot: rgba(60, 45, 20, 0.13);
+      --sheet: #fffdf8;
+      --text: #26231e;
+      --muted: #6f695e;
+      --line: #dcd5c6;
+      --link: #9c3f24;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --text: #e4e4e4;
-        --muted: #a0a0a0;
-        --line: #3a3a3a;
-        --link: #8fb8f5;
-        --bg: #161616;
+        --desk: #181613;
+        --dot: rgba(255, 240, 210, 0.07);
+        --sheet: #211f1b;
+        --text: #e9e4d9;
+        --muted: #a39c8e;
+        --line: #3a362f;
+        --link: #eb9c7c;
       }
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--desk);
+      background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+      background-size: 22px 22px;
       color: var(--text);
       font: 18px/1.6 Georgia, "Times New Roman", serif;
     }
     main {
-      max-width: 36rem;
-      margin: 0 auto;
-      padding: 4rem 1.25rem 5rem;
+      max-width: 44rem;
+      margin: 3rem auto;
+      padding: 3.5rem 3.5rem 3rem;
+      background: var(--sheet);
+      border: 1px solid var(--line);
+      border-radius: 4px;
     }
     h1 {
-      font-size: 2rem;
+      font-size: 2.4rem;
       font-weight: normal;
-      line-height: 1.2;
-      margin: 0 0 1.5rem;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .role {
+      color: var(--muted);
+      font-style: italic;
+      margin: 0.3rem 0 2rem;
     }
     h2 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: bold;
-      margin: 3rem 0 1rem;
-      padding-bottom: 0.3rem;
+      margin: 3rem 0 1.5rem;
+      padding-bottom: 0.35rem;
       border-bottom: 1px solid var(--line);
     }
     h3 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: bold;
       margin: 0;
     }
     p { margin: 0 0 1rem; }
     a { color: var(--link); }
-    .project { margin: 0 0 1.5rem; }
+
+    .project { margin: 0 0 2rem; }
     .project p { margin: 0; }
     .project .links {
       font-size: 0.9rem;
       color: var(--muted);
+      margin-top: 0.15rem;
     }
-    @media (max-width: 30rem) {
+    .shot {
+      display: block;
+      margin: 0 0 0.9rem;
+      line-height: 0;
+    }
+    .shot img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .with-icon {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+    }
+    .with-icon img {
+      width: 72px;
+      height: 72px;
+      flex: none;
+      margin: -4px 0 0 -6px;
+    }
+
+    @media (max-width: 40rem) {
       body { font-size: 17px; }
-      main { padding-top: 2.5rem; }
+      main {
+        margin: 0;
+        padding: 2.25rem 1.25rem 2.5rem;
+        border: 0;
+        border-radius: 0;
+      }
+      h1 { font-size: 2rem; }
+      .with-icon img { width: 56px; height: 56px; }
     }
   </style>
 </head>
 <body>
   <main>
     <h1>Thomas</h1>
+    <p class="role">PhD student at Ghent University</p>
 
-    <p>I'm a PhD student at Ghent University, where I work on hyperspectral imaging and sensor fusion for land mine detection.</p>
+    <p>I work on hyperspectral imaging and sensor fusion for land mine detection.</p>
 
     <p>Before that I studied computer science engineering at the same university, specialising in artificial intelligence. My master's thesis was a benchmark of how narrative framing affects large language models in game-theoretic scenarios.</p>
 
@@ -79,21 +127,28 @@
     <h2>Projects</h2>
 
     <div class="project">
+      <a class="shot" href="https://traes008.github.io/rail-signal-lab/"><img src="img/rail-signal-lab.png" width="1440" height="720" alt="Rail Signal Lab showing a looped train network with coloured signal blocks and a list of exercises"></a>
       <h3>Rail Signal Lab</h3>
       <p>A browser tool for learning train signals in Factorio. You build a network, run it, and it explains every crash, deadlock and unreachable station. It comes with 13 exercises.</p>
       <p class="links"><a href="https://traes008.github.io/rail-signal-lab/">Open it</a> · <a href="https://github.com/traes008/rail-signal-lab">Source</a></p>
     </div>
 
-    <div class="project">
-      <h3>DockSnug</h3>
-      <p>A Mac app that keeps windows fitted around the Dock when it moves between monitors.</p>
-      <p class="links"><a href="https://traes008.github.io/docksnug/">Website</a> · <a href="https://github.com/traes008/docksnug">Source</a></p>
+    <div class="project with-icon">
+      <img src="img/docksnug.png" width="72" height="72" alt="">
+      <div>
+        <h3>DockSnug</h3>
+        <p>A Mac app that keeps windows fitted around the Dock when it moves between monitors.</p>
+        <p class="links"><a href="https://traes008.github.io/docksnug/">Website</a> · <a href="https://github.com/traes008/docksnug">Source</a></p>
+      </div>
     </div>
 
-    <div class="project">
-      <h3>Keybinds Unlocked</h3>
-      <p>A Mac app for shortcuts macOS doesn't offer, such as a double tap of a modifier key for Mission Control or a mouse side button for Show Desktop.</p>
-      <p class="links"><a href="https://traes008.github.io/keybinds-unlocked/">Website</a> · <a href="https://github.com/traes008/keybinds-unlocked">Source</a></p>
+    <div class="project with-icon">
+      <img src="img/keybinds-unlocked.png" width="72" height="72" alt="">
+      <div>
+        <h3>Keybinds Unlocked</h3>
+        <p>A Mac app for shortcuts macOS doesn't offer, such as a double tap of a modifier key for Mission Control or a mouse side button for Show Desktop.</p>
+        <p class="links"><a href="https://traes008.github.io/keybinds-unlocked/">Website</a> · <a href="https://github.com/traes008/keybinds-unlocked">Source</a></p>
+      </div>
     </div>
 
     <div class="project">
